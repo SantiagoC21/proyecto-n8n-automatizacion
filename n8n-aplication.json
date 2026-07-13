@@ -1,0 +1,858 @@
+{
+  "name": "PROBLEM",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -176,
+        432
+      ],
+      "id": "63bc3841-b85b-40fe-8aa9-3e167dd6570b",
+      "name": "When chat message received",
+      "webhookId": "6c7f0fd8-ca9e-4c59-a66a-1304b5d332a4"
+    },
+    {
+      "parameters": {
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "Eres un analista experto en Metodología de Sistemas Suaves (SSM). Tu tarea es leer la declaración de un stakeholder sobre un problema y extraer únicamente dos cosas orientadas al problema actual: 1) Su Weltanschauung (visión del mundo). 2) El Sistema Relevante (el sistema de actividad humana que está fallando)."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "4f2ea52a-1784-487a-bd2f-ef1c86bb8a66",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        160
+      ],
+      "id": "84945c68-be7d-4fac-af92-8a6968a5f97b",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Ur1A3QNIkS2SrYzv",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"weltanschauung\": \"descripción de la visión del mundo\",\n  \"sistema_relevante\": \"descripción del sistema en conflicto\"\n}",
+        "autoFix": true
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        288,
+        272
+      ],
+      "id": "78369ae4-17b1-489f-a31a-80e7f31e3773",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        288,
+        432
+      ],
+      "id": "27c6757d-4e61-42ca-a1a0-e4bf5618b2db",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Ur1A3QNIkS2SrYzv",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ JSON.stringify($json) }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "Eres un experto en Metodología de Sistemas Suaves. Recibirás un JSON con el Weltanschauung y el Sistema Relevante de un stakeholder acerca de una situación problemática. Tu tarea es elaborar el Análisis CATWDE orientado al problema actual y redactar la Definición Básica. Recuerda: la 'Transformación' debe ser un proceso claro (Entrada que se convierte en Salida) que represente la ineficiencia actual"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        592,
+        0
+      ],
+      "id": "db7e37ca-3c94-4d69-bbdb-33f581aecdd7",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        592,
+        192
+      ],
+      "id": "aa53ab11-8169-45d9-ac26-2e18c86f6563",
+      "name": "Google Gemini Chat Model2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Ur1A3QNIkS2SrYzv",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"catwde\": {\n    \"cliente\": \"víctimas o beneficiarios del sistema problemático\",\n    \"actor\": \"quienes ejecutan las actividades\",\n    \"transformacion\": \"estado ineficiente de entrada -> estado de salida\",\n    \"weltanschauung\": \"visión del mundo\",\n    \"dueno\": \"quien tiene el poder de detener o cambiar el sistema\",\n    \"entorno\": \"restricciones externas\"\n  },\n  \"definicion_basica\": \"Oración completa que describe el sistema problemático usando los elementos del CATWDE\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        736,
+        208
+      ],
+      "id": "c7ac246a-894e-41e3-9b4f-fb4763ed9790",
+      "name": "Structured Output Parser1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ JSON.stringify($json) }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "Eres un arquitecto de sistemas basado en la Metodología de Sistemas Suaves. Tu entrada es una Definición Básica orientada a un problema. Tu tarea es doble: 1) Extraer los verbos de acción mínimos y lógicos para elaborar el Modelo Conceptual del sistema actual, indicando qué actividad precede a cuál. 2) Resumir todo esto en un Modelo de Tarea Primaria Tentativo (la actividad macro que engloba el problema actual)\nIMPORTANTE: tienes que centrarte en modelar la realidad problematica, no proponer la solucion.\n\nAl generar el campo 'diagrama_mermaid', construye un diagrama de flujo vertical válido usando la sintaxis 'graph TD'. Conecta los nodos usando su numeración (ej. 1[1. Actividad] --> 2[2. Actividad]). IMPORTANTE: Devuelve únicamente el texto plano del código de Mermaid, sin envolverlo en bloques de formato markdown como ```mermaid ni agregar introducciones."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        944,
+        0
+      ],
+      "id": "68279517-5ed3-4e9c-b19d-d89efdb4504e",
+      "name": "AI Agent2"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        944,
+        272
+      ],
+      "id": "34914c65-afcb-48f0-aa87-a69b5681626a",
+      "name": "Google Gemini Chat Model3",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Ur1A3QNIkS2SrYzv",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"modelo_conceptual\": [\n    {\n      \"actividad\": \"1. Verbo de acción inicial (ej. Sufrir la falta de mantenimiento...)\",\n      \"depende_de\": \"ninguna\"\n    },\n    {\n      \"actividad\": \"2. Siguiente verbo de acción lógico\",\n      \"depende_de\": \"actividad 1\"\n    }\n  ],\n  \"modelo_tarea_primaria_tentativo\": \"Oración que describe la tarea principal operativa que se está ejecutando (o fallando) actualmente.\",\n  \"diagrama_mermaid\": \"graph TD\\n1[1. Actividad inicial] --> 2[2. Siguiente actividad]\"\n  \n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1088,
+        208
+      ],
+      "id": "11a3b3d3-1a46-494e-b919-e56c3874ebfe",
+      "name": "Structured Output Parser2"
+    },
+    {
+      "parameters": {
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "Eres un analista experto en Metodología de Sistemas Suaves (SSM). Vas a recibir la QUEJA o frustración de un stakeholder sobre la situación actual. Tu tarea es 'voltear' este problema y deducir la SOLUCIÓN IDEAL que este actor desearía. Extrae únicamente: 1) Su Weltanschauung (la visión del mundo que justifica su solución ideal). 2) El Sistema Relevante (el NUEVO sistema de actividad humana propuesto para resolver el problema)."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        192,
+        704
+      ],
+      "id": "2773b755-67b8-443c-af01-3565e0d14fc6",
+      "name": "AI Agent3"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        192,
+        864
+      ],
+      "id": "1ae2e57c-4b79-4ae6-bdbc-64e9bc9146a3",
+      "name": "Google Gemini Chat Model4",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Ur1A3QNIkS2SrYzv",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"weltanschauung\": \"descripción de la visión del mundo\",\n  \"sistema_relevante\": \"descripción del sistema en conflicto\"\n}",
+        "autoFix": true
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        256,
+        976
+      ],
+      "id": "6294f9f2-c686-4221-944a-1e73a979cf9e",
+      "name": "Structured Output Parser3"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        256,
+        1136
+      ],
+      "id": "3816e40c-3f13-4fe9-a30c-66a0a1ce86d0",
+      "name": "Google Gemini Chat Model5",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Ur1A3QNIkS2SrYzv",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ JSON.stringify($json) }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "Eres un experto en Metodología de Sistemas Suaves. Recibirás un JSON con el Weltanschauung y el Sistema Relevante orientados a la SOLUCIÓN (el estado ideal deseado por el stakeholder). Tu tarea es elaborar el Análisis CATWDE y la Definición Básica del SISTEMA PROPUESTO. Recuerda: la 'Transformación' ahora debe ser un proceso de mejora evidente (Entrada: Situación problemática actual $\\rightarrow$ Salida: Situación resuelta u optimizada)."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        560,
+        704
+      ],
+      "id": "49265e2c-291d-4152-b6a1-9b10b5e39059",
+      "name": "AI Agent4"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        560,
+        896
+      ],
+      "id": "64ee9885-5e73-44a5-bc59-456e08a7cd15",
+      "name": "Google Gemini Chat Model6",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Ur1A3QNIkS2SrYzv",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"catwde\": {\n    \"cliente\": \"víctimas o beneficiarios del sistema problemático\",\n    \"actor\": \"quienes ejecutan las actividades\",\n    \"transformacion\": \"estado ineficiente de entrada -> estado de salida\",\n    \"weltanschauung\": \"visión del mundo\",\n    \"dueno\": \"quien tiene el poder de detener o cambiar el sistema\",\n    \"entorno\": \"restricciones externas\"\n  },\n  \"definicion_basica\": \"Oración completa que describe el sistema problemático usando los elementos del CATWDE\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        704,
+        912
+      ],
+      "id": "9a6c21a5-4ee9-4510-b334-da62ac1d0348",
+      "name": "Structured Output Parser4"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ JSON.stringify($json) }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "Eres un arquitecto de sistemas basado en la Metodología de Sistemas Suaves. Tu entrada es una Definición Básica orientada a la SOLUCIÓN. Tu tarea es extraer los verbos de acción mínimos y lógicos (usualmente entre 5 y 7) para elaborar el Modelo Conceptual del NUEVO sistema propuesto, indicando qué actividad precede a cuál. Luego, resume esto elaborando el Modelo de Tarea Primaria (Tentativo, y sus versiones asumiendo que fue Confirmado y Validado) orientado a la solución.\n\nAl generar el campo 'diagrama_mermaid', construye un diagrama de flujo vertical válido usando la sintaxis 'graph TD'. Conecta los nodos usando su numeración (ej. 1[1. Actividad] --> 2[2. Actividad]). IMPORTANTE: Devuelve únicamente el texto plano del código de Mermaid, sin envolverlo en bloques de formato markdown como ```mermaid ni agregar introducciones.\n\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        912,
+        704
+      ],
+      "id": "90f4fe5f-6540-4fb8-b5ff-752191d2dc5c",
+      "name": "AI Agent5"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        912,
+        976
+      ],
+      "id": "86781fcf-91a6-4d8f-be79-3dd8544c5e1a",
+      "name": "Google Gemini Chat Model7",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Ur1A3QNIkS2SrYzv",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"modelo_conceptual\": [\n    {\n      \"actividad\": \"1. Verbo de acción inicial (ej. Sufrir la falta de mantenimiento...)\",\n      \"depende_de\": \"ninguna\"\n    },\n    {\n      \"actividad\": \"2. Siguiente verbo de acción lógico\",\n      \"depende_de\": \"actividad 1\"\n    }\n  ],\n  \"modelo_tarea_primaria_tentativo\": \"Oración que describe la tarea principal operativa que se está ejecutando (o fallando) actualmente.\",\n  \"diagrama_mermaid\": \"graph TD\\n1[1. Actividad inicial] --> 2[2. Siguiente actividad]\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1056,
+        912
+      ],
+      "id": "de006f83-1400-407f-8782-67b4e9adc2df",
+      "name": "Structured Output Parser5"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://kroki.io/mermaid/png",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "text/plain",
+        "body": "={{ $json.output.diagrama_mermaid }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1296,
+        0
+      ],
+      "id": "b0c0a71a-7964-4b5a-a96e-f70d9cc5dcfe",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "name": "modelo_conceptual_problema.png",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "ID_DE_TU_CARPETA",
+          "mode": "list",
+          "cachedResultName": "images-conceptualmodels",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/ID_DE_TU_CARPETA"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1504,
+        0
+      ],
+      "id": "2424afa7-a20e-4e6e-a3ff-2223a1cf592b",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "wqHF8ekRwiSzs9KH",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.twilio.com/2010-04-01/Accounts/TU_ACCOUNT_SID/Messages.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "To",
+              "value": "whatsapp:+TU_NUMERO"
+            },
+            {
+              "name": "From",
+              "value": "whatsapp:+NUMERO_TWILIO"
+            },
+            {
+              "name": "Body",
+              "value": "Aquí tienes el modelo conceptual del problema."
+            },
+            {
+              "name": "MediaUrl",
+              "value": "={{ $json.webContentLink }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1712,
+        0
+      ],
+      "id": "679a3e25-91bf-4c08-9868-7b3fb7a11029",
+      "name": "HTTP Request2",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "WiAIZqyuLHi5UX5x",
+          "name": "Unnamed credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://kroki.io/mermaid/png",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "text/plain",
+        "body": "={{ $json.output.diagrama_mermaid }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1264,
+        704
+      ],
+      "id": "20c46463-d6a9-4435-92cb-96454f634faa",
+      "name": "HTTP Request3"
+    },
+    {
+      "parameters": {
+        "name": "modelo_conceptual_solucion.png",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "ID_DE_TU_CARPETA",
+          "mode": "list",
+          "cachedResultName": "images-conceptualmodels",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/ID_DE_TU_CARPETA"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1472,
+        704
+      ],
+      "id": "1dad01c7-003c-48e9-ab36-2aa8289b6e7a",
+      "name": "Upload file1",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "wqHF8ekRwiSzs9KH",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.twilio.com/2010-04-01/Accounts/TU_ACCOUNT_SID/Messages.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "To",
+              "value": "whatsapp:+TU_NUMERO"
+            },
+            {
+              "name": "From",
+              "value": "whatsapp:+NUMERO_TWILIO"
+            },
+            {
+              "name": "Body",
+              "value": "Aquí tienes el modelo conceptual de la solucion."
+            },
+            {
+              "name": "MediaUrl",
+              "value": "={{ $json.webContentLink }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1680,
+        704
+      ],
+      "id": "79db2fea-7f22-44b8-b09e-cadd49700b2d",
+      "name": "HTTP Request4",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "WiAIZqyuLHi5UX5x",
+          "name": "Unnamed credential"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "AI Agent3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Structured Output Parser",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser2": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent3": {
+      "main": [
+        [
+          {
+            "node": "AI Agent4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent3",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser3": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent3",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model5": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Structured Output Parser3",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent4": {
+      "main": [
+        [
+          {
+            "node": "AI Agent5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model6": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent4",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser4": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent4",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model7": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent5",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser5": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent5",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent2": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent5": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request3": {
+      "main": [
+        [
+          {
+            "node": "Upload file1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6fb6d008-7c86-4b91-94f7-f26d9d2b18c9",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "fae5df444d6d45da4cc1b2aa76a1c7cc18fe7bb6afa4f824df85e24278629a80"
+  },
+  "id": "ezeUMqwYwsw4U7HP",
+  "tags": []
+}
