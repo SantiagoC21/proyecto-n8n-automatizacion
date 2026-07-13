@@ -388,10 +388,8 @@
         },
         "folderId": {
           "__rl": true,
-          "value": "ID_DE_TU_CARPETA",
-          "mode": "list",
-          "cachedResultName": "images-conceptualmodels",
-          "cachedResultUrl": "https://drive.google.com/drive/folders/ID_DE_TU_CARPETA"
+          "value": "={{ $env.DRIVE_FOLDER_ID }}",
+          "mode": "id"
         },
         "options": {}
       },
@@ -413,7 +411,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://api.twilio.com/2010-04-01/Accounts/TU_ACCOUNT_SID/Messages.json",
+        "url": "=https://api.twilio.com/2010-04-01/Accounts/{{ $env.TWILIO_ACCOUNT_SID }}/Messages.json",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpBasicAuth",
         "sendBody": true,
@@ -422,11 +420,11 @@
           "parameters": [
             {
               "name": "To",
-              "value": "whatsapp:+TU_NUMERO"
+              "value": "{{ $env.MI_NUMERO_WHATSAPP }}"
             },
             {
               "name": "From",
-              "value": "whatsapp:+NUMERO_TWILIO"
+              "value": "{{ $env.NUMERO_TWILIO }}"
             },
             {
               "name": "Body",
@@ -492,10 +490,8 @@
         },
         "folderId": {
           "__rl": true,
-          "value": "ID_DE_TU_CARPETA",
-          "mode": "list",
-          "cachedResultName": "images-conceptualmodels",
-          "cachedResultUrl": "https://drive.google.com/drive/folders/ID_DE_TU_CARPETA"
+          "value": "={{ $env.DRIVE_FOLDER_ID }}",
+          "mode": "id"
         },
         "options": {}
       },
@@ -517,7 +513,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://api.twilio.com/2010-04-01/Accounts/TU_ACCOUNT_SID/Messages.json",
+        "url": "=https://api.twilio.com/2010-04-01/Accounts/{{ $env.TWILIO_ACCOUNT_SID }}/Messages.json",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpBasicAuth",
         "sendBody": true,
@@ -526,11 +522,11 @@
           "parameters": [
             {
               "name": "To",
-              "value": "whatsapp:+TU_NUMERO"
+              "value": "{{ $env.MI_NUMERO_WHATSAPP }}"
             },
             {
               "name": "From",
-              "value": "whatsapp:+NUMERO_TWILIO"
+              "value": "{{ $env.NUMERO_TWILIO }}"
             },
             {
               "name": "Body",
@@ -848,7 +844,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "6fb6d008-7c86-4b91-94f7-f26d9d2b18c9",
+  "versionId": "ee3dfed3-961b-4bed-a8ca-b576df47c66e",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "fae5df444d6d45da4cc1b2aa76a1c7cc18fe7bb6afa4f824df85e24278629a80"
